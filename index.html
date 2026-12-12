@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>今天的餐具選擇｜校園學餐</title>
+<style>
+  :root{--ink:#35433d;--cream:#fffaf0;--green:#668b70;--mint:#e8f1e5;--yellow:#f5d77e;--blue:#dcecf0;--steel:#9eafb8;}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 12%,#fff 0 7%,transparent 7.5%),linear-gradient(135deg,#f5f0df,#e6efe4);display:flex;align-items:center;justify-content:center;padding:28px;}
+  .page{width:min(1080px,100%);background:rgba(255,253,246,.94);border:3px solid #fff;border-radius:34px;box-shadow:0 18px 50px #53634b22;overflow:hidden;position:relative}
+  .top{padding:34px 24px 18px;text-align:center;position:relative}
+  .tag{display:inline-block;background:#e8f0df;color:#55745b;padding:8px 18px;border-radius:99px;font-size:14px;font-weight:800;letter-spacing:2px}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:17px 0 10px;color:#425c49}
+  .subtitle{font-size:clamp(15px,2vw,19px);line-height:1.8;margin:0 auto;max-width:680px;color:#68756a}
+  .mascot{font-size:54px;margin:12px 0 0;filter:drop-shadow(0 5px 2px #00000010)}
+  .question{margin:14px auto 26px;text-align:center;font-weight:900;font-size:clamp(20px,3vw,27px);color:#465c4a}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 34px 34px}
+  .choice{border:3px solid transparent;border-radius:26px;padding:22px 22px 24px;text-align:center;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:center;min-height:330px;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+  .choice:hover,.choice:focus-visible{transform:translateY(-7px);box-shadow:0 14px 28px #52634b20;outline:none}
+  .steel{background:linear-gradient(145deg,#f0f5f5,#dce7e9);border-color:#c4d2d5}
+  .steel:hover{border-color:#8da5ad}
+  .plastic{background:linear-gradient(145deg,#fff5dc,#f9e8c5);border-color:#f0d79e}
+  .plastic:hover{border-color:#d9b96f}
+  .icon{font-size:76px;line-height:1.2;margin:8px 0 12px;filter:drop-shadow(0 5px 2px #00000012)}
+  .choice h2{font-size:28px;margin:5px 0 8px}
+  .choice p{font-size:15px;line-height:1.75;max-width:350px;margin:0 0 17px;color:#5d6962}
+  .pill{margin-top:auto;border-radius:99px;padding:12px 24px;font-weight:900;font-size:16px;box-shadow:0 4px 0 #00000012}
+  .steel .pill{background:#718b95;color:white}.plastic .pill{background:#d4a94e;color:#fff}
+  .note{margin:0 34px 30px;background:#f1f3e8;border-radius:18px;padding:15px 18px;text-align:center;color:#64715e;font-size:14px;line-height:1.7}
+  .note strong{color:#4d6c51}
+  .leaf{position:absolute;font-size:30px;opacity:.55}.leaf.one{top:22px;left:28px}.leaf.two{top:28px;right:34px}
+  footer{text-align:center;padding:0 20px 24px;color:#8b9487;font-size:12px;letter-spacing:1px}
+  @media(max-width:700px){body{padding:12px}.page{border-radius:24px}.top{padding:28px 18px 10px}.choices{grid-template-columns:1fr;padding:0 18px 22px;gap:14px}.choice{min-height:290px}.note{margin:0 18px 22px}.leaf{font-size:22px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <span class="leaf one">🌿</span><span class="leaf two">♻️</span>
+  <header class="top">
+    <div class="tag">🌱 校園永續・餐具選擇任務</div>
+    <h1>歡迎來到今天的學餐！</h1>
+    <p class="subtitle">午餐時間到啦！今天想用什麼餐具享用美食呢？<br>你的每一次選擇，都可能為地球帶來一點改變。</p>
+    <div class="mascot" aria-hidden="true">🐱🍱</div>
+    <div class="question">今天，你想選擇哪一種餐具？</div>
+  </header>
+  <section class="choices" aria-label="選擇餐具展間">
+    <!-- 將 href 的檔名改成你實際的展間網頁網址即可 -->
+    <a class="choice steel" href="https://partyisland-course.dlll.nccu.edu.tw/exhibition?id=6b177e61fd1ccb0159cd4ea8&room=1&watchType=">
+      <div class="icon" aria-hidden="true">🥢✨</div>
+      <h2>不鏽鋼餐具</h2>
+      <p>耐用、可重複清洗使用。一起認識不鏽鋼餐具的製作過程，以及如何陪伴我們減少一次性餐具。</p>
+      <span class="pill">進入不鏽鋼展間 →</span>
+    </a>
+    <a class="choice plastic" href="plastic.html">
+      <div class="icon" aria-hidden="true">🥤🧴</div>
+      <h2>塑膠餐具</h2>
+      <p>輕巧又常見，但使用後可能成為垃圾。一起了解塑膠的特性、回收方式與環境影響。</p>
+      <span class="pill">進入塑膠展間 →</span>
+    </a>
+  </section>
+  <div class="note"><strong>♻️ 小小提醒：</strong>選擇可重複使用的餐具、妥善清洗並持續使用，能幫助減少一次性用品的消耗。讓我們從一餐開始，實踐友善環境的生活！</div>
+  <footer>一餐一選擇・讓永續成為日常</footer>
+</main>
+</body>
+</html>
