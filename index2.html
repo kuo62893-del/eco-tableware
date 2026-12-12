@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你想選什麼餐具？｜環保餐具小任務</title>
+<style>
+:root{
+  --ink:#35443c;--muted:#68766d;--cream:#fffdf6;--green:#668b70;
+  --steel:#e5eef0;--steel-deep:#6e8993;--plastic:#fff0d2;--gold:#c8953f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 12% 15%,#ffffffb8 0 8%,transparent 8.5%),
+             linear-gradient(135deg,#f5f0df,#e4eee4);
+}
+.shell{
+  width:min(940px,100%);background:var(--cream);border:4px solid #fff;
+  border-radius:32px;box-shadow:0 18px 55px #42574422;overflow:hidden;position:relative;
+}
+.decor{position:absolute;font-size:30px;opacity:.55;pointer-events:none}
+.d1{top:20px;left:24px}.d2{top:22px;right:26px}
+header{text-align:center;padding:38px 24px 14px}
+.tag{display:inline-block;border-radius:99px;background:#e9f1e4;color:#58745c;
+  padding:8px 17px;font-weight:800;font-size:13px;letter-spacing:1.5px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.2;color:#425d49;margin:18px 0 10px}
+.lead{font-size:clamp(15px,2vw,18px);line-height:1.85;color:var(--muted);margin:0 auto;max-width:680px}
+.mascot{font-size:54px;margin:12px 0 2px}
+main{padding:0 30px 28px}
+.prompt{text-align:center;font-size:24px;font-weight:900;margin:12px 0 22px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.choice{
+  appearance:none;border:3px solid transparent;border-radius:25px;padding:22px 20px;
+  color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-height:265px;
+  display:flex;flex-direction:column;align-items:center;transition:.22s;
+}
+.choice:hover,.choice:focus-visible{transform:translateY(-5px);box-shadow:0 12px 25px #35443c1c;outline:3px solid #ffffff}
+.steel{background:linear-gradient(145deg,#f0f6f7,var(--steel));border-color:#c8d8dc}
+.plastic{background:linear-gradient(145deg,#fff7e7,var(--plastic));border-color:#eed9ac}
+.emoji{font-size:65px;line-height:1.2;margin:3px 0 10px}
+.choice h2{font-size:25px;margin:5px 0 8px}
+.choice p{font-size:15px;line-height:1.75;color:#5f6d65;margin:0 0 15px}
+.pick{margin-top:auto;padding:10px 22px;border-radius:99px;color:white;font-weight:800}
+.steel .pick{background:var(--steel-deep)}.plastic .pick{background:var(--gold)}
+.tip{margin:22px 0 0;background:#f0f3e9;border-radius:17px;padding:14px 18px;
+  text-align:center;color:#64715e;font-size:14px;line-height:1.75}
+.panel{display:none;animation:appear .35s ease}
+.panel.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.result-card{border-radius:24px;padding:25px 28px;margin:12px auto 20px;max-width:760px}
+.result-card.steel-result{background:#edf4f5;border:2px solid #cbdde0}
+.result-card.plastic-result{background:#fff5e2;border:2px solid #efd9ac}
+.result-head{text-align:center}
+.result-head .emoji{font-size:58px;margin:0 0 5px}
+.result-head h2{font-size:28px;margin:4px 0 8px}
+.result-head p{color:var(--muted);line-height:1.7;margin:0}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.point{background:#ffffffc9;border-radius:16px;padding:15px}
+.point strong{display:block;margin-bottom:6px;color:#425d49}
+.point p{font-size:14px;line-height:1.7;margin:0;color:#5f6d65}
+.note-small{font-size:13px;line-height:1.7;color:#69766d;margin:15px 2px 0}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0 4px}
+.btn{border:0;border-radius:99px;padding:13px 24px;font:inherit;font-weight:800;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(.98)}
+.primary{background:#668b70;color:white;box-shadow:0 4px 0 #4e7057}
+.secondary{background:#edf0e8;color:#526451}
+.final-box{text-align:center;background:#eff4e9;border:2px dashed #b7c9b0;
+  border-radius:24px;padding:30px 22px;margin:12px auto 18px;max-width:760px}
+.final-box .emoji{font-size:58px}
+.final-box h2{font-size:clamp(24px,4vw,34px);color:#45654b;margin:8px 0 12px}
+.final-box p{font-size:16px;line-height:1.85;color:#627064;margin:0 auto;max-width:590px}
+footer{text-align:center;color:#8b9689;font-size:12px;letter-spacing:1px;padding:0 15px 22px}
+@media(max-width:650px){
+ body{padding:10px}.shell{border-radius:23px}header{padding:30px 16px 12px}
+ main{padding:0 16px 20px}.choices{grid-template-columns:1fr;gap:13px}
+ .choice{min-height:230px}.points{grid-template-columns:1fr}
+ .result-card{padding:20px 16px}.prompt{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <span class="decor d1">🌿</span><span class="decor d2">♻️</span>
+  <header>
+    <div class="tag">🌱 校園永續・餐具選擇小任務</div>
+    <h1>你想選什麼餐具呢？</h1>
+    <p class="lead">來到學餐，今天想用哪一種餐具呢？<br>選擇之前，先看看不同餐具可能帶來的影響吧！</p>
+    <div class="mascot" aria-hidden="true">🐱🍱</div>
+  </header>
+
+  <main>
+    <section id="step-choice" class="panel active">
+      <div class="prompt">請選擇你今天想使用的餐具！</div>
+      <div class="choices">
+        <button class="choice steel" type="button" onclick="showResult('steel')">
+          <div class="emoji" aria-hidden="true">🥢✨</div>
+          <h2>不鏽鋼餐具</h2>
+          <p>耐用、可重複使用。選擇它，可能為生活帶來哪些環保好處呢？</p>
+          <span class="pick">我選不鏽鋼！</span>
+        </button>
+        <button class="choice plastic" type="button" onclick="showResult('plastic')">
+          <div class="emoji" aria-hidden="true">🥤🧴</div>
+          <h2>塑膠餐具</h2>
+          <p>輕巧又方便，尤其是一次性塑膠餐具，可能帶來哪些環境問題呢？</p>
+          <span class="pick">我選塑膠！</span>
+        </button>
+      </div>
+      <div class="tip"><strong>♻️ 小提醒：</strong>環保不只看材質，也要看使用次數、清洗方式，以及使用後如何處理。</div>
+    </section>
+
+    <section id="step-result" class="panel" aria-live="polite">
+      <div id="result-card" class="result-card"></div>
+      <div class="actions">
+        <button class="btn secondary" type="button" onclick="backToChoice()">← 重新選擇</button>
+        <button class="btn primary" type="button" onclick="showFinal()">繼續看看 →</button>
+      </div>
+    </section>
+
+    <section id="step-final" class="panel">
+      <div class="final-box">
+        <div class="emoji" aria-hidden="true">🌎🍽️</div>
+        <h2>讓我們來看看兩種餐具的展間吧！</h2>
+        <p>不鏽鋼和塑膠各有不同的特性與環境影響。接下來，就一起走進展間，認識它們的製作過程、使用方式與環保知識吧！</p>
+        <p style="margin-top:14px"><strong>準備好了嗎？請關閉這個小視窗，回到策展平台，選擇想參觀的展間！</strong></p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="tryClose()">完成，關閉此頁面</button>
+        <button class="btn secondary" type="button" onclick="backToChoice()">再看一次選擇</button>
+      </div>
+      <p id="close-help" class="note-small" style="text-align:center" hidden>瀏覽器可能不允許網頁自行關閉。請手動關閉這個分頁或視窗，再回到政大 CC 策展平台。</p>
+    </section>
+  </main>
+  <footer>一餐一選擇・讓永續成為日常 🌱</footer>
+</div>
+
+<script>
+const panels = ["step-choice","step-result","step-final"];
+function showStep(id){
+  panels.forEach(panelId => document.getElementById(panelId).classList.toggle("active", panelId === id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function showResult(type){
+  const card = document.getElementById("result-card");
+  if(type === "steel"){
+    card.className = "result-card steel-result";
+    card.innerHTML = `
+      <div class="result-head">
+        <div class="emoji">🥢✨</div>
+        <h2>選擇不鏽鋼餐具！</h2>
+        <p>很棒的選擇！如果持續重複使用，不鏽鋼餐具能帶來這些好處：</p>
+      </div>
+      <div class="points">
+        <div class="point"><strong>♻️ 1. 可以重複使用</strong><p>清洗後就能再次使用，有助於減少一次性餐具的消耗。</p></div>
+        <div class="point"><strong>💪 2. 耐用、不易破損</strong><p>正常使用與妥善保養下，通常可以使用很長一段時間。</p></div>
+        <div class="point"><strong>🧼 3. 容易清潔</strong><p>表面平滑，適當清洗與乾燥後即可再次使用。</p></div>
+        <div class="point"><strong>🔄 4. 具有回收價值</strong><p>不鏽鋼是金屬材料，妥善分類回收，有機會再製成其他金屬產品。</p></div>
+      </div>
+      <p class="note-small">🌿 小提醒：不鏽鋼製造過程仍會消耗能源與資源，因此最重要的是長期、持續使用，讓它發揮耐用的優勢。</p>`;
+  }else{
+    card.className = "result-card plastic-result";
+    card.innerHTML = `
+      <div class="result-head">
+        <div class="emoji">🥤🧴</div>
+        <h2>選擇塑膠餐具！</h2>
+        <p>塑膠餐具雖然輕巧方便，但如果是一次性使用，可能會帶來這些環境問題：</p>
+      </div>
+      <div class="points">
+        <div class="point"><strong>🗑️ 1. 容易產生大量垃圾</strong><p>使用時間很短，丟棄後卻需要妥善處理，增加廢棄物量。</p></div>
+        <div class="point"><strong>🌊 2. 可能流入自然環境</strong><p>若未妥善處理，塑膠垃圾可能進入河川與海洋，影響生態。</p></div>
+        <div class="point"><strong>⏳ 3. 不容易自然分解</strong><p>塑膠在環境中可能長時間存在，並逐漸碎裂成更小的塑膠碎片。</p></div>
+        <div class="point"><strong>♻️ 4. 回收並非百分之百</strong><p>不同塑膠材質需要分類，受到污染或材質複合等因素影響時，回收處理可能更困難。</p></div>
+      </div>
+      <p class="note-small">💡 小提醒：並非所有塑膠餐具都只能使用一次。可重複使用的塑膠餐具若符合使用規範、妥善清潔，也能延長使用時間；這裡主要提醒的是一次性塑膠餐具的環境負擔。</p>`;
+  }
+  showStep("step-result");
+}
+function backToChoice(){showStep("step-choice")}
+function showFinal(){showStep("step-final")}
+function tryClose(){
+  window.close();
+  setTimeout(()=>{document.getElementById("close-help").hidden=false;},250);
+}
+</script>
+</body>
+</html>
